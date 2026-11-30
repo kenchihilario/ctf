@@ -8,6 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 
@@ -16,7 +18,16 @@
     <p class="kicker">goodluck josh</p>
     <h1>Nine probs<br>One flag each.</h1>
     <p class="hero-sub">Pick a category below.Two of them also have a live target to attack. Found a flag? Paste it in the box under the challenge. Flags follow the format <code>flag{...}</code>.</p>
+    <form class="player-bar" id="player-bar" autocomplete="off">
+      <label for="player-name">Your name or team</label>
+      <div class="player-row">
+        <input id="player-name" maxlength="24" placeholder="e.g. josh" spellcheck="false" required>
+        <button type="submit">Save</button>
+      </div>
+      <p class="player-msg" id="player-msg" role="status"></p>
+    </form>
     <p class="progress" id="progress">0 of 9 solved</p>
+    <p class="board-link"><a href="/scoreboard">View the scoreboard &rarr;</a></p>
   </div>
 </header>
 
@@ -262,7 +273,7 @@
 </main>
 
 <footer class="site-foot">
-  <p>Flag format: <code>flag{...}</code>. Each zip is self-contained — a README inside says what's expected, nothing else. Your solved list is saved only in this browser.</p>
+  <p>Flag format: <code>flag{...}</code>. Each zip is self-contained — a README inside says what's expected, nothing else. Solves are recorded on the public <a href="/scoreboard">scoreboard</a> under the name you enter.</p>
 </footer>
 
 <script src="config.js"></script>

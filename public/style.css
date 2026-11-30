@@ -298,3 +298,23 @@ h1 {
 @media (prefers-reduced-motion: reduce) {
   .entry-body, .entry-chevron { transition: none; }
 }
+
+/* player name bar + scoreboard */
+.player-bar { margin: 1.25rem 0 .5rem; max-width: 26rem; }
+.player-bar label { display: block; font-size: .85rem; opacity: .8; margin-bottom: .3rem; }
+.player-row { display: flex; gap: .5rem; }
+.player-row input { flex: 1; min-width: 0; background: #171b24; border: 1px solid #262c38; color: #e7e9ee; padding: .5rem .6rem; border-radius: 4px; font: inherit; }
+.player-row button { background: #e2a73e; color: #11141b; border: 0; border-radius: 4px; padding: .5rem 1rem; font: inherit; cursor: pointer; }
+.player-msg { font-size: .8rem; opacity: .75; margin: .35rem 0 0; min-height: 1.1em; }
+.board-link { margin: .4rem 0 0; }
+.board-link a, .site-foot a { color: #5fb8ab; }
+.board-wrap { max-width: 64rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+.board-wrap h1 { margin: 0 0 .25rem; }
+.board-note { opacity: .7; font-size: .9rem; margin: 0 0 1.5rem; }
+.board-scroll { overflow-x: auto; }
+.board { border-collapse: collapse; width: 100%; font-size: .9rem; }
+.board th, .board td { padding: .5rem .6rem; text-align: center; border-bottom: 1px solid #262c38; white-space: nowrap; }
+.board th:nth-child(2), .board td:nth-child(2) { text-align: left; }
+.board td.yes { color: #5fb8ab; font-weight: 700; }
+.board td.no { opacity: .25; }
+.board .total { color: #e2a73e; font-weight: 700; }

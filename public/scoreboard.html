@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scoreboard | kenchi. ctf set</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<main class="board-wrap">
+  <h1>Scoreboard</h1>
+  <p class="board-note">Ranked by solves, then by who got there first. Updates every 10 seconds. <a href="/">&larr; back to the challenges</a></p>
+  <div class="board-scroll">
+    <table class="board">
+      <thead id="board-head"></thead>
+      <tbody id="board-body"><tr><td colspan="12">Loading…</td></tr></tbody>
+    </table>
+  </div>
+</main>
+<script>
+(function () {
+  var IDS = ['web01','crypto01','forensics01','pwn01','misc01','osint01','osint02','osint03','osint04'];
+  var head = document.getElementById('board-head');
+  var body = document.getElementById('board-body');
+
+  head.innerHTML = '<tr><th>#</th><th>Player</th><th>Solved</th>' +
+    IDS.map(function (id, i) { return '<th title="' + id + '">' + String(i + 1).padStart(2, '0') + '</th>'; }).join('') +
+    '<th>Last solve</th></tr>';
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function load() {
+    fetch('/api/scoreboard').then(function (r) { return r.json(); }).then(function (j) {
+      var list = (j && j.players) || [];
+      if (!list.length) {
+        body.innerHTML = '<tr><td colspan="' + (IDS.length + 4) + '">No solves yet. Be the first.</td></tr>';
+        return;
+      }
+      body.innerHTML = list.map(function (p) {
+        var got = {};
+        p.solved.forEach(function (s) { got[s.id] = true; });
+        var cells = IDS.map(function (id) {
+          return got[id] ? '<td class="yes">&#10003;</td>' : '<td class="no">&middot;</td>';
+        }).join('');
+        return '<tr><td>' + p.rank + '</td><td>' + esc(p.player) + '</td><td class="total">' + p.count + '/' + IDS.length + '</td>' +
+          cells + '<td>' + new Date(p.last).toLocaleString() + '</td></tr>';
+      }).join('');
+    }).catch(function () {
+      body.innerHTML = '<tr><td colspan="' + (IDS.length + 4) + '">Could not load the scoreboard.</td></tr>';
+    });
+  }
+  load();
+  setInterval(load, 10000);
+})();
+</script>
+</body>
+</html>

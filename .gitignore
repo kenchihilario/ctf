@@ -6,3 +6,4 @@ CTF_Writeups*
 OSINT0*-*.md
 .vercel
 __pycache__/
+node_modules/
