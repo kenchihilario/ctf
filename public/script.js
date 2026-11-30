@@ -18,7 +18,7 @@
     try { localStorage.setItem(solvedKey(n), JSON.stringify(obj)); } catch (e) {}
   }
 
-  var LEGACY_KEY = 'ctf-solved-v1'; // what the first version of the site saved in the browser
+  var LEGACY_KEY = 'ctf-solved-v1';
   function legacyIds() {
     try {
       var o = JSON.parse(localStorage.getItem(LEGACY_KEY) || '{}');
@@ -40,7 +40,6 @@
     progress.textContent = n + ' of ' + entries.length + ' solved';
   }
 
-  // one-time: move solves saved by the old site in this browser onto the typed name
   function migrate(done) {
     var ids = legacyIds();
     if (!player || !ids.length) return done();
@@ -49,14 +48,12 @@
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ player: player, ids: ids })
     }).then(function (r) { return r.json(); }).then(function (j) {
-      // 403 = import closed by the organizer; either way stop retrying
       if (j && (j.ok || j.error === 'import is closed')) {
         try { localStorage.removeItem(LEGACY_KEY); } catch (e) {}
       }
     }).catch(function () {}).then(done);
   }
 
-  // pull this player's solves from the server (works on any device with the same name)
   function sync() {
     if (!player) return;
     fetch('/api/scoreboard?player=' + encodeURIComponent(player))
@@ -91,7 +88,6 @@
     migrate(function () { showName(); sync(); });
   });
 
-  // open / close a challenge
   document.querySelectorAll('.entry-head').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var entry = btn.closest('.entry');
@@ -101,12 +97,10 @@
     });
   });
 
-  // live pwn target, taken from config.js
   var cfg = window.CTF_CONFIG || {};
   var pwn = document.querySelector('[data-pwn-live]');
   if (pwn && cfg.pwnHost) pwn.textContent = 'nc ' + cfg.pwnHost + ' ' + (cfg.pwnPort || 1337);
 
-  // flag submission: checked on the server, so no flag ever ships in this file
   document.querySelectorAll('.flag-form').forEach(function (form) {
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();

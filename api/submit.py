@@ -1,5 +1,3 @@
-"""Flag checker. Real flags live only in Vercel environment variables
-(FLAG_WEB01, FLAG_CRYPTO01, ...). Nothing secret is stored in this repo."""
 import hmac
 import json
 import os

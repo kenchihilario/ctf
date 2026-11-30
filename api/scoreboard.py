@@ -1,6 +1,3 @@
-"""Public scoreboard data.
-GET /api/scoreboard               -> ranked list of every player
-GET /api/scoreboard?player=NAME   -> just that player's solved challenge ids"""
 import json
 import os
 import sys
@@ -31,7 +28,7 @@ class handler(BaseHTTPRequestHandler):
                 return self._send(200, {"solved": _db.player_solves(name)})
 
             players = {}
-            for r in _db.all_solves():  # oldest first, so the first row keeps the display name
+            for r in _db.all_solves():
                 p = players.setdefault(r["player_key"], {
                     "player": r["player"], "solved": [], "last": r["solved_at"]})
                 p["solved"].append({"id": r["challenge_id"], "at": r["solved_at"]})

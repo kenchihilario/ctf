@@ -1,8 +1,3 @@
-"""Tiny Supabase (PostgREST) helper using only the standard library.
-Env vars (set in Vercel):
-  SUPABASE_URL         e.g. https://xxxx.supabase.co
-  SUPABASE_SECRET_KEY  the *secret* key (server only, never put it in public/)
-"""
 import json
 import os
 import re
@@ -14,7 +9,6 @@ NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9 _\-.]{1,23}$")
 
 
 def clean_name(raw):
-    """Return a trimmed player name, or None if it is not allowed."""
     name = re.sub(r"\s+", " ", str(raw or "")).strip()
     return name if NAME_RE.match(name) else None
 
@@ -28,7 +22,7 @@ def _headers(extra=None):
     if not key:
         raise RuntimeError("SUPABASE_SECRET_KEY is not set")
     h = {"apikey": key, "Content-Type": "application/json"}
-    if key.startswith("eyJ"):  # legacy JWT-style service_role key
+    if key.startswith("eyJ"):
         h["Authorization"] = "Bearer " + key
     if extra:
         h.update(extra)
@@ -48,14 +42,12 @@ def _call(method, path, body=None, extra=None):
 
 
 def record_solve(player, challenge_id):
-    """Save a solve. Solving the same challenge again is ignored."""
     _call("POST", "solves?on_conflict=player_key,challenge_id",
           {"player": player, "player_key": player.lower(), "challenge_id": challenge_id},
           {"Prefer": "resolution=ignore-duplicates,return=minimal"})
 
 
 def record_solves(player, challenge_ids):
-    """Save several solves at once (used by the one-time import)."""
     rows = [{"player": player, "player_key": player.lower(), "challenge_id": c} for c in challenge_ids]
     if rows:
         _call("POST", "solves?on_conflict=player_key,challenge_id", rows,
@@ -63,7 +55,6 @@ def record_solves(player, challenge_ids):
 
 
 def all_solves():
-    """Every solve, oldest first. Pages through PostgREST's 1000-row limit."""
     rows, start = [], 0
     while start < 20000:
         page = _call("GET", "solves?select=player,player_key,challenge_id,solved_at&order=solved_at.asc",

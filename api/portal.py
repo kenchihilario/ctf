@@ -1,6 +1,3 @@
-"""Live PortalLogin target. Same logic as web01/app.py in the zip,
-but the database is rebuilt in memory on every request (serverless-friendly).
-The flag comes from the FLAG_WEB01 environment variable."""
 import html
 import os
 import sqlite3
@@ -42,7 +39,6 @@ def login(username, password):
     message = ""
     con = build_db()
     cur = con.cursor()
-    # Intentionally vulnerable: string-built query (classic SQLi target)
     query = "SELECT id, username, is_admin FROM users WHERE username = '%s' AND password = '%s'" % (username, password)
     try:
         cur.execute(query)

@@ -1,7 +1,3 @@
-"""One-time import of solves that players saved in their browser by the old site.
-POST /api/migrate {"player": "...", "ids": ["web01", ...]}
-These were verified by the old flag checker, but the browser can't prove it, so this is
-trust-based. Set LEGACY_IMPORT=off in Vercel once everyone has moved over."""
 import json
 import os
 import sys

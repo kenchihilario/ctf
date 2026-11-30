@@ -298,8 +298,7 @@ h1 {
 @media (prefers-reduced-motion: reduce) {
   .entry-body, .entry-chevron { transition: none; }
 }
-
-/* player name bar + scoreboard */
+
 .player-bar { margin: 1.25rem 0 .5rem; max-width: 26rem; }
 .player-bar label { display: block; font-size: .85rem; opacity: .8; margin-bottom: .3rem; }
 .player-row { display: flex; gap: .5rem; }
