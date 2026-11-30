@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>kenchi — ctf set</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <p class="kicker">a small set, built to actually be solved</p>
+    <h1>Nine boxes.<br>One flag each.</h1>
+    <p class="hero-sub">Pick a category below. Each one downloads as a self-contained zip — no account needed. Two of them also have a live target to attack. Found a flag? Paste it in the box under the challenge. Flags follow the format <code>flag{...}</code>.</p>
+    <p class="progress" id="progress">0 of 9 solved</p>
+  </div>
+</header>
+
+<main class="manifest" id="manifest">
+
+  <article class="entry" data-id="web01">
+    <button class="entry-head" id="h-web01" aria-expanded="false" aria-controls="b-web01">
+      <span class="entry-num">01</span>
+      <span class="entry-title">
+        <span class="entry-name">PortalLogin</span>
+        <span class="entry-meta">web exploitation &middot; flask app &middot; live target</span>
+      </span>
+      <span class="entry-status"></span>
+      <span class="entry-chevron" aria-hidden="true">＋</span>
+    </button>
+    <div class="entry-body" id="b-web01" role="region" aria-labelledby="h-web01">
+     <div class="entry-inner">
+      <p>A login form, nothing more. The question is whether the query behind it trusts what you type. Read the source in the zip, then go after the live target.</p>
+      <div class="entry-foot">
+        <span class="tag">needs: python + flask to test locally</span>
+        <a class="dl" href="challenges/web01.zip" download>Download web01.zip</a>
+      </div>
+      <div class="live"><span class="tag">live target</span><a class="dl ghost" href="/portal" target="_blank" rel="noopener">Open PortalLogin</a></div>
+      <form class="flag-form" data-id="web01" autocomplete="off">
+        <label class="sr-only" for="f-web01">Flag for PortalLogin</label>
+        <input id="f-web01" name="flag" placeholder="flag{...}" spellcheck="false" autocapitalize="off" required>
+        <button type="submit">Submit flag</button>
+        <div class="result" role="status"></div>
+      </form>
+     </div>
+    </div>
+  </article>
+  <article class="entry" data-id="crypto01">
+    <button class="entry-head" id="h-crypto01" aria-expanded="false" aria-controls="b-crypto01">
+      <span class="entry-num">02</span>
+      <span class="entry-title">
+        <span class="entry-name">Common Modulus</span>
+        <span class="entry-meta">cryptography &middot; rsa &middot; read-only</span>
+      </span>
+      <span class="entry-status"></span>
+      <span class="entry-chevron" aria-hidden="true">＋</span>
+    </button>
+    <div class="entry-body" id="b-crypto01" role="region" aria-labelledby="h-crypto01">
+     <div class="entry-inner">
+      <p>One message, encrypted twice under the same modulus with two different exponents. No private key included — none needed.</p>
+      <div class="entry-foot">
+        <span class="tag">needs: python</span>
+        <a class="dl" href="challenges/crypto01.zip" download>Download crypto01.zip</a>
+      </div>
+      <form class="flag-form" data-id="crypto01" autocomplete="off">
+        <label class="sr-only" for="f-crypto01">Flag for Common Modulus</label>
+        <input id="f-crypto01" name="flag" placeholder="flag{...}" spellcheck="false" autocapitalize="off" required>
+        <button type="submit">Submit flag</button>
+        <div class="result" role="status"></div>
+      </form>
+     </div>
+    </div>
+  </article>
+  <article class="entry" data-id="forensics01">
+    <button class="entry-head" id="h-forensics01" aria-expanded="false" aria-controls="b-forensics01">
+      <span class="entry-num">03</span>
+      <span class="entry-title">
+        <span class="entry-name">Evidence</span>
+        <span class="entry-meta">forensics &middot; png &middot; read-only</span>
+      </span>
+      <span class="entry-status"></span>
+      <span class="entry-chevron" aria-hidden="true">＋</span>
+    </button>
+    <div class="entry-body" id="b-forensics01" role="region" aria-labelledby="h-forensics01">
+     <div class="entry-inner">
+      <p>A single image file. It opens fine. Whether it ends where it says it ends is a separate question.</p>
+      <div class="entry-foot">
+        <span class="tag">needs: a hex/strings viewer</span>
+        <a class="dl" href="challenges/forensics01.zip" download>Download forensics01.zip</a>
+      </div>
+      <form class="flag-form" data-id="forensics01" autocomplete="off">
+        <label class="sr-only" for="f-forensics01">Flag for Evidence</label>
+        <input id="f-forensics01" name="flag" placeholder="flag{...}" spellcheck="false" autocapitalize="off" required>
+        <button type="submit">Submit flag</button>
+        <div class="result" role="status"></div>
+      </form>
+     </div>
+    </div>
+  </article>
+  <article class="entry" data-id="pwn01">
+    <button class="entry-head" id="h-pwn01" aria-expanded="false" aria-controls="b-pwn01">
+      <span class="entry-num">04</span>
+      <span class="entry-title">
+        <span class="entry-name">ret2win (PIE)</span>
+        <span class="entry-meta">binary exploitation &middot; x86-64 elf &middot; live target</span>
+      </span>
+      <span class="entry-status"></span>
+      <span class="entry-chevron" aria-hidden="true">＋</span>
+    </button>
+    <div class="entry-body" id="b-pwn01" role="region" aria-labelledby="h-pwn01">
+     <div class="entry-inner">
+      <p>A stripped, PIE-enabled binary with a function it never calls on its own. The load address moves every run, so reading the file alone won't get you there. Build your exploit on your own copy, then send it to the live target for the real flag.</p>
+      <div class="entry-foot">
+        <span class="tag warn">needs: Linux or WSL — won't run on Windows/macOS directly</span>
+        <a class="dl" href="challenges/pwn01.zip" download>Download pwn01.zip</a>
+      </div>
+      <div class="live"><span class="tag">live target</span><code data-pwn-live>not online yet</code></div>
+      <form class="flag-form" data-id="pwn01" autocomplete="off">
+        <label class="sr-only" for="f-pwn01">Flag for ret2win (PIE)</label>
+        <input id="f-pwn01" name="flag" placeholder="flag{...}" spellcheck="false" autocapitalize="off" required>
+        <button type="submit">Submit flag</button>
+        <div class="result" role="status"></div>
+      </form>
+     </div>
+    </div>
+  </article>
+  <article class="entry" data-id="misc01">
+    <button class="entry-head" id="h-misc01" aria-expanded="false" aria-controls="b-misc01">
+      <span class="entry-num">05</span>
+      <span class="entry-title">
+        <span class="entry-name">Layers</span>
+        <span class="entry-meta">misc &middot; encoding &middot; read-only</span>
+      </span>
+      <span class="entry-status"></span>
+      <span class="entry-chevron" aria-hidden="true">＋</span>
+    </button>
+    <div class="entry-body" id="b-misc01" role="region" aria-labelledby="h-misc01">
+     <div class="entry-inner">
+      <p>One string. A few standard encodings stacked on top of each other, nothing exotic — the work is recognizing which one you're looking at.</p>
+      <div class="entry-foot">
+        <span class="tag">needs: nothing, or a terminal</span>
+        <a class="dl" href="challenges/misc01.zip" download>Download misc01.zip</a>
+      </div>
+      <form class="flag-form" data-id="misc01" autocomplete="off">
+        <label class="sr-only" for="f-misc01">Flag for Layers</label>
+        <input id="f-misc01" name="flag" placeholder="flag{...}" spellcheck="false" autocapitalize="off" required>
+        <button type="submit">Submit flag</button>
+        <div class="result" role="status"></div>
+      </form>
+     </div>
+    </div>
+  </article>
+  <article class="entry" data-id="osint01">
+    <button class="entry-head" id="h-osint01" aria-expanded="false" aria-controls="b-osint01">
+      <span class="entry-num">06</span>
+      <span class="entry-title">
+        <span class="entry-name">GhostPixel</span>
+        <span class="entry-meta">osint &middot; fictional persona &middot; read-only</span>
+      </span>
+      <span class="entry-status"></span>
+      <span class="entry-chevron" aria-hidden="true">＋</span>
+    </button>
+    <div class="entry-body" id="b-osint01" role="region" aria-labelledby="h-osint01">
+     <div class="entry-inner">
+      <p>A farewell post from an invented persona, split into two pieces across two files. Entirely self-contained fiction — no real people or platforms involved.</p>
+      <div class="entry-foot">
+        <span class="tag">needs: nothing</span>
+        <a class="dl" href="challenges/osint01.zip" download>Download osint01.zip</a>
+      </div>
+      <form class="flag-form" data-id="osint01" autocomplete="off">
+        <label class="sr-only" for="f-osint01">Flag for GhostPixel</label>
+        <input id="f-osint01" name="flag" placeholder="flag{...}" spellcheck="false" autocapitalize="off" required>
+        <button type="submit">Submit flag</button>
+        <div class="result" role="status"></div>
+      </form>
+     </div>
+    </div>
+  </article>
+  <article class="entry" data-id="osint02">
+    <button class="entry-head" id="h-osint02" aria-expanded="false" aria-controls="b-osint02">
+      <span class="entry-num">07</span>
+      <span class="entry-title">
+        <span class="entry-name">Dork Residue</span>
+        <span class="entry-meta">osint &middot; fictional company &middot; read-only</span>
+      </span>
+      <span class="entry-status"></span>
+      <span class="entry-chevron" aria-hidden="true">＋</span>
+    </button>
+    <div class="entry-body" id="b-osint02" role="region" aria-labelledby="h-osint02">
+     <div class="entry-inner">
+      <p>A sysadmin at a made-up company left a backup file where a search engine could reach it. Work out what made it discoverable, then look at what is actually inside.</p>
+      <div class="entry-foot">
+        <span class="tag">needs: nothing, or a terminal</span>
+        <a class="dl" href="challenges/osint02.zip" download>Download osint02.zip</a>
+      </div>
+      <form class="flag-form" data-id="osint02" autocomplete="off">
+        <label class="sr-only" for="f-osint02">Flag for Dork Residue</label>
+        <input id="f-osint02" name="flag" placeholder="flag{...}" spellcheck="false" autocapitalize="off" required>
+        <button type="submit">Submit flag</button>
+        <div class="result" role="status"></div>
+      </form>
+     </div>
+    </div>
+  </article>
+  <article class="entry" data-id="osint03">
+    <button class="entry-head" id="h-osint03" aria-expanded="false" aria-controls="b-osint03">
+      <span class="entry-num">08</span>
+      <span class="entry-title">
+        <span class="entry-name">Cache of the Deleted</span>
+        <span class="entry-meta">osint &middot; fictional forum &middot; read-only</span>
+      </span>
+      <span class="entry-status"></span>
+      <span class="entry-chevron" aria-hidden="true">＋</span>
+    </button>
+    <div class="entry-body" id="b-osint03" role="region" aria-labelledby="h-osint03">
+     <div class="entry-inner">
+      <p>A forum post was deleted, but someone captured a copy first. The rendered page is not the only thing that gets saved.</p>
+      <div class="entry-foot">
+        <span class="tag">needs: nothing, or a terminal</span>
+        <a class="dl" href="challenges/osint03.zip" download>Download osint03.zip</a>
+      </div>
+      <form class="flag-form" data-id="osint03" autocomplete="off">
+        <label class="sr-only" for="f-osint03">Flag for Cache of the Deleted</label>
+        <input id="f-osint03" name="flag" placeholder="flag{...}" spellcheck="false" autocapitalize="off" required>
+        <button type="submit">Submit flag</button>
+        <div class="result" role="status"></div>
+      </form>
+     </div>
+    </div>
+  </article>
+  <article class="entry" data-id="osint04">
+    <button class="entry-head" id="h-osint04" aria-expanded="false" aria-controls="b-osint04">
+      <span class="entry-num">09</span>
+      <span class="entry-title">
+        <span class="entry-name">Shared Fingerprint</span>
+        <span class="entry-meta">osint &middot; fictional profiles &middot; read-only</span>
+      </span>
+      <span class="entry-status"></span>
+      <span class="entry-chevron" aria-hidden="true">＋</span>
+    </button>
+    <div class="entry-body" id="b-osint04" role="region" aria-labelledby="h-osint04">
+     <div class="entry-inner">
+      <p>Two profiles with different handles, bios and join dates. They have exactly one thing in common, and it is not a name or a photo.</p>
+      <div class="entry-foot">
+        <span class="tag">needs: nothing, or a terminal</span>
+        <a class="dl" href="challenges/osint04.zip" download>Download osint04.zip</a>
+      </div>
+      <form class="flag-form" data-id="osint04" autocomplete="off">
+        <label class="sr-only" for="f-osint04">Flag for Shared Fingerprint</label>
+        <input id="f-osint04" name="flag" placeholder="flag{...}" spellcheck="false" autocapitalize="off" required>
+        <button type="submit">Submit flag</button>
+        <div class="result" role="status"></div>
+      </form>
+     </div>
+    </div>
+  </article>
+
+</main>
+
+<footer class="site-foot">
+  <p>Flag format: <code>flag{...}</code>. Each zip is self-contained — a README inside says what's expected, nothing else. Your solved list is saved only in this browser.</p>
+</footer>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

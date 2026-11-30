@@ -1,0 +1,8 @@
+# answers and secrets: never commit these
+.env*
+*.env
+DO-NOT-COMMIT*
+CTF_Writeups*
+OSINT0*-*.md
+.vercel
+__pycache__/
